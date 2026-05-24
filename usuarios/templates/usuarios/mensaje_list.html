@@ -1,0 +1,16 @@
+<h2>Lista de Mensajes</h2>
+<a href="{% url 'mensaje_crear' %}">Crear Nuevo Mensaje</a>
+<hr>
+<ul>
+    {% for mensaje in mensajes %}
+        <li>
+            <strong>{{ mensaje.asunto }}</strong> - por {{ mensaje.remitente }}
+            <a href="{% url 'mensaje_detalle' mensaje.id %}">Ver</a>
+            <a href="{% url 'mensaje_editar' mensaje.id %}">Editar</a>
+            <a href="{% url 'mensaje_borrar' mensaje.id %}">Eliminar</a>
+        </li>
+    {% empty %}
+        <li>No hay mensajes disponibles.</li>
+    {% endfor %}   
+</ul>
+
